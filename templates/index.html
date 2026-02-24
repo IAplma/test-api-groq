@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROQ TERMINAL - Interface Rétro 80s</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="crt-overlay"></div>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">GROQ TERMINAL</h1>
+            <div class="subtitle">INTERFACE DE MESSAGERIE RÉTRO 80s</div>
+            <div class="status">● CONNECTÉ</div>
+        </header>
+
+        <div class="main-content">
+            <div class="chat-container">
+                <div class="chat-window" id="chat-window">
+                    <div class="message system-message">
+                        <span class="timestamp">[SYSTEM]</span>
+                        <span class="content">Bienvenue dans GROQ TERMINAL ! Choisissez un mode :</span>
+                    </div>
+                    <div class="message system-message">
+                        <span class="timestamp">[SYSTEM]</span>
+                        <span class="content">1. QUESTION - Posez une question directe</span>
+                    </div>
+                    <div class="message system-message">
+                        <span class="timestamp">[SYSTEM]</span>
+                        <span class="content">2. INFO - Obtenez des informations sur un sujet</span>
+                    </div>
+                </div>
+
+                <div class="input-container">
+                    <div class="mode-selector">
+                        <button class="mode-btn active" id="mode-question" data-mode="question">QUESTION</button>
+                        <button class="mode-btn" id="mode-info" data-mode="info">INFO</button>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="user-input" class="input-label" id="input-label">QUESTION ></label>
+                        <input type="text" id="user-input" class="input-field" placeholder="Tapez votre message..." autocomplete="off">
+                        <button class="send-btn" id="send-btn">ENVOYER</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-text">GROQ TERMINAL v1.0 - © 2026 - Design Rétro 80s</div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

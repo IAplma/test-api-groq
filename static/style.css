@@ -1,0 +1,299 @@
+/* Style rétro 80s pour GROQ TERMINAL */
+:root {
+    --neon-pink: #ff00ff;
+    --neon-blue: #00ffff;
+    --neon-green: #00ff00;
+    --neon-yellow: #ffff00;
+    --neon-orange: #ff8000;
+    --dark-bg: #000000;
+    --dark-bg-secondary: #111111;
+    --text-color: #ffffff;
+    --border-color: #333333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    background: var(--dark-bg);
+    color: var(--text-color);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Effet CRT */
+.crt-overlay::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.03),
+        rgba(0, 0, 0, 0.03) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.crt-overlay::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
+    pointer-events: none;
+    z-index: 1001;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+    border: 4px solid var(--neon-pink);
+    background: linear-gradient(45deg, var(--dark-bg-secondary), #220022);
+    padding: 20px;
+    box-shadow:
+        0 0 20px var(--neon-pink),
+        inset 0 0 20px rgba(255, 0, 255, 0.1);
+}
+
+.title {
+    font-size: 2.5rem;
+    color: var(--neon-pink);
+    text-shadow:
+        0 0 10px var(--neon-pink),
+        0 0 20px var(--neon-pink),
+        0 0 30px var(--neon-pink);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 0.8rem;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+    margin-bottom: 15px;
+}
+
+.status {
+    font-size: 0.7rem;
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+}
+
+.main-content {
+    display: flex;
+    justify-content: center;
+}
+
+.chat-container {
+    width: 100%;
+    max-width: 800px;
+    border: 4px solid var(--neon-blue);
+    background: linear-gradient(135deg, var(--dark-bg-secondary), #002222);
+    box-shadow:
+        0 0 20px var(--neon-blue),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+.chat-window {
+    height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+    background: var(--dark-bg);
+    border-bottom: 2px solid var(--border-color);
+    scroll-behavior: smooth;
+}
+
+.message {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    border-left: 4px solid;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.message.user-message {
+    border-left-color: var(--neon-yellow);
+    background: linear-gradient(90deg, rgba(255, 255, 0, 0.1), transparent);
+}
+
+.message.bot-message {
+    border-left-color: var(--neon-green);
+    background: linear-gradient(90deg, rgba(0, 255, 0, 0.1), transparent);
+}
+
+.message.system-message {
+    border-left-color: var(--neon-pink);
+    background: linear-gradient(90deg, rgba(255, 0, 255, 0.1), transparent);
+}
+
+.timestamp {
+    color: var(--neon-blue);
+    font-size: 0.6rem;
+    margin-right: 10px;
+    text-shadow: 0 0 5px var(--neon-blue);
+}
+
+.content {
+    color: var(--text-color);
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+.input-container {
+    padding: 20px;
+    background: var(--dark-bg-secondary);
+}
+
+.mode-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mode-btn {
+    flex: 1;
+    padding: 10px;
+    background: var(--dark-bg);
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.6rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px currentColor;
+}
+
+.mode-btn:hover {
+    border-color: var(--neon-orange);
+    box-shadow: 0 0 10px var(--neon-orange);
+}
+
+.mode-btn.active {
+    background: linear-gradient(45deg, var(--neon-orange), var(--neon-yellow));
+    border-color: var(--neon-yellow);
+    color: var(--dark-bg);
+    box-shadow: 0 0 15px var(--neon-yellow);
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.input-label {
+    color: var(--neon-green);
+    font-size: 0.6rem;
+    text-shadow: 0 0 5px var(--neon-green);
+    min-width: 120px;
+}
+
+.input-field {
+    flex: 1;
+    padding: 10px;
+    background: var(--dark-bg);
+    border: 2px solid var(--border-color);
+    color: var(--text-color);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.6rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-field:focus {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.send-btn {
+    padding: 10px 20px;
+    background: linear-gradient(45deg, var(--neon-pink), var(--neon-orange));
+    border: 2px solid var(--neon-pink);
+    color: var(--text-color);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 5px currentColor;
+    box-shadow: 0 0 10px var(--neon-pink);
+}
+
+.send-btn:hover {
+    background: linear-gradient(45deg, var(--neon-orange), var(--neon-yellow));
+    border-color: var(--neon-yellow);
+    box-shadow: 0 0 15px var(--neon-yellow);
+}
+
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 30px;
+    padding: 20px;
+    border: 2px solid var(--neon-green);
+    background: linear-gradient(45deg, var(--dark-bg-secondary), #002200);
+    box-shadow: 0 0 10px var(--neon-green);
+}
+
+.footer-text {
+    color: var(--neon-green);
+    font-size: 0.5rem;
+    text-shadow: 0 0 5px var(--neon-green);
+}
+
+/* Animation de chargement */
+.loading {
+    display: inline-block;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .title {
+        font-size: 1.8rem;
+    }
+
+    .chat-window {
+        height: 300px;
+    }
+
+    .input-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .input-label {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+}
